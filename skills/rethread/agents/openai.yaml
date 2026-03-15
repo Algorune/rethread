@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rethread"
+  short_description: "Recover and compact prior Codex rollouts"
+  default_prompt: "Use $rethread to locate the right prior Codex rollout log, extract the raw evidence, and prepare a continuation handoff."
