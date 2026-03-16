@@ -36,18 +36,18 @@ Do not use this skill for ordinary repo summarization or planning when no prior 
 Default path:
 
 ```bash
-python3 ~/.codex/skills/rethread/scripts/rethread.py prepare --repo /absolute/repo/path --ends-with "blind image retries."
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" prepare --repo /absolute/repo/path --ends-with "blind image retries."
 ```
 
-If you are running from this repo root instead of an installed skill, replace `~/.codex/skills/rethread` with `skills/rethread`.
+Set `RETHREAD_SKILL_DIR` to the installed `skills/rethread` directory. If you are running from this repo root instead, use `skills/rethread` directly.
 
 Useful variants:
 
 ```bash
-python3 ~/.codex/skills/rethread/scripts/rethread.py find --repo /absolute/repo/path --ends-with "blind image retries."
-python3 ~/.codex/skills/rethread/scripts/rethread.py prepare --ends-with "blind image retries."
-python3 ~/.codex/skills/rethread/scripts/rethread.py extract --log /absolute/path/to/rollout.jsonl
-python3 ~/.codex/skills/rethread/scripts/rethread.py prepare --repo /absolute/repo/path --contains "model-config service"
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" find --repo /absolute/repo/path --ends-with "blind image retries."
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" prepare --ends-with "blind image retries."
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" extract --log /absolute/path/to/rollout.jsonl
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" prepare --repo /absolute/repo/path --contains "model-config service"
 ```
 
 If you do not know the destination repo yet, omit `--repo` and let the helper surface `primary_repo` and `primary_workspace` from the rollout's actual command activity.
@@ -98,7 +98,7 @@ The helper script lives at `scripts/rethread.py` inside the skill folder.
 
 - `find` scores logs by repo hint, phrase match, and recency.
 - `find` and `prepare` opportunistically query the local Codex state SQLite DB to shortlist likely rollout paths before parsing JSONL files.
-- `find` and `extract` also infer the dominant repo/workspace from actual `exec_command` paths and workdirs, so sessions that started in `/Users/gary/AI` can still surface work that moved into another repo.
+- `find` and `extract` also infer the dominant repo/workspace from actual `exec_command` paths and workdirs, so sessions that started in one workspace root can still surface work that moved into another repo.
 - `find`, `extract`, and `prepare` resolve the applicable workspace/repo SSOT files so the next agent knows which governing docs to reopen first.
 - `extract` and `prepare` can traverse descendant rollout logs for spawned subagents by resolving child thread ids through the local state DB (with filename fallback), so delegated work is not lost in the handoff.
 - `extract` parses the raw JSONL and pulls out the concrete evidence we usually end up grepping for manually.

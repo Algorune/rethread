@@ -30,12 +30,12 @@ Rethread can surface:
 
 ## Quick Start
 
-Clone this repo, then place `skills/rethread` into your Codex skills directory as `~/.codex/skills/rethread`.
+Clone this repo, then place `skills/rethread` into your Codex skills directory or point `RETHREAD_SKILL_DIR` at the skill folder you want to run.
 
 From an installed skill:
 
 ```bash
-python3 ~/.codex/skills/rethread/scripts/rethread.py prepare --repo /absolute/repo/path --ends-with "blind image retries."
+python3 "$RETHREAD_SKILL_DIR/scripts/rethread.py" prepare --repo /absolute/repo/path --ends-with "blind image retries."
 ```
 
 From this repo root:
